@@ -13,7 +13,7 @@ A heatmap of tensor values in [Netron](https://github.com/lutzroeder/netron) **v
 | System | This mod | How we know |
 |---|---|---|
 | macOS (Apple silicon) | Not supported in 0.4.0-rc.2 | Its checks drive a browser, and on macOS ModJolt starts no browser for someone else's code. After your approval the import stops with the reason; `modjolt abort` leaves the mod out. |
-| Linux | Not yet verified | This mod's checks have not been run on Linux yet. |
+| Linux | Not yet verified | Tried by the maintainers, not verified yet: in a Debian 13 VM, 0.4.0-rc.2's isolated install (npm ci, then npm install --no-package-lock) failed without an error message. |
 
 Build notes: Node.js 22. Builds the app before its checks.
 
