@@ -1,0 +1,58 @@
+{
+  "apexMod": 2,
+  "minEngine": "0.1.0",
+  "madeWith": "0.3.0-rc.23",
+  "id": "tensor-heatmap",
+  "title": "See a weight tensor as a heatmap under its values in Netron's sidebar",
+  "author": "ModJolt",
+  "app": "lutzroeder/netron",
+  "upstream": "https://github.com/lutzroeder/netron.git",
+  "base": {
+    "ref": "v9.4.0",
+    "sha": "66395848d534d2488f1e1bc7ae27d46b37e38063"
+  },
+  "requires": [],
+  "checks": [
+    {
+      "name": "heatmap-shown",
+      "run": "node \"$MODJOLT_CHECKS/heatmap.mjs\" shown"
+    },
+    {
+      "name": "stock-unchanged",
+      "run": "node \"$MODJOLT_CHECKS/heatmap.mjs\" unchanged"
+    }
+  ],
+  "files": [
+    "source/index.html",
+    "source/view.js"
+  ],
+  "guards": [
+    "stock-unchanged"
+  ],
+  "evidence": {
+    "state": "verified",
+    "proven": [
+      "heatmap-shown"
+    ],
+    "guards": [
+      "stock-unchanged"
+    ],
+    "on": {
+      "version": "v9.4.0",
+      "commit": "66395848d534d2488f1e1bc7ae27d46b37e38063",
+      "os": "darwin-arm64",
+      "node": "22.22.1",
+      "date": "2026-12-12"
+    }
+  },
+  "setup": {
+    "install": "npm ci || npm install --no-package-lock",
+    "test": "node test/models.js 'onnx/(candy|float|conv_autopad|complex_init|bfloat16.raw_data|Exermote|Kmeans|LabelEncoder|issue_119|catboost)\\.onnx$' 'onnx/int4.int32_data.pb'",
+    "hints": [
+      "package.json has a build script (node package.js build). If the app must be built before it runs: modjolt config build \"npm run build\""
+    ],
+    "run": "cd {copy} && node package.js build web && python3 -m http.server 47310 --bind 127.0.0.1 --directory dist/web",
+    "build": "node package.js build web && rm -rf \"$MODJOLT_BUILD/web\" && cp -R dist/web \"$MODJOLT_BUILD/web\""
+  },
+  "hash": "11a5e25ca42322a10e175168bb759be76561b710c25429ba819c777d89ad187e"
+}
