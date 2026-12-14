@@ -36,7 +36,7 @@ This link is pinned to one exact version (commit `d8085f4bded30b18dea93c634ae960
 
 **[What it changes, its checks and evidence →](tensor-heatmap/README.md)** · **Did it work for you? [Tell us](https://github.com/modjolt/modjolt/issues/new?template=it-worked.yml&title=Worked%3A%20modjolt/netron-tensor-heatmap%20on%20%3Csystem%3E)** (two minutes, optional) · Problems with this mod: open an issue here (no tokens, private URLs or credentials). ModJolt itself: [its repository](https://github.com/modjolt/modjolt).
 
-Made with [ModJolt](https://github.com/modjolt/modjolt): *Don't rebuild it. Make it yours.* Independent mod, not endorsed by the Netron project; the code change follows Netron's MIT licence ([UPSTREAM-LICENSE](tensor-heatmap/UPSTREAM-LICENSE)); this repository's own files (checks, docs) are MIT ([LICENSE](LICENSE)).
+Made with [ModJolt](https://github.com/modjolt/modjolt), vibe modding: *Make the feature. Keep the change. Share the feature, not the fork.* Independent mod, not endorsed by the Netron project; the code change follows Netron's MIT licence ([UPSTREAM-LICENSE](tensor-heatmap/UPSTREAM-LICENSE)); this repository's own files (checks, docs) are MIT ([LICENSE](LICENSE)).
 
 ---
 
