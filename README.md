@@ -5,7 +5,7 @@
 
 **Official ModJolt mod.** Not endorsed by the Netron project.
 
-**Not a Mac install.** It has not been checked on Linux yet: in a Debian 13 VM an earlier release's isolated install (npm ci) failed without an error message.
+**Runs on macOS.** Its checks need a browser, so they do not run on a Mac: ModJolt adds the mod and marks it NOT CHECKED ON THIS MAC. Linux is not recorded.
 
 ![Netron with a small generated model: the Tensor Properties sidebar shows a convolution weight's values and, under them, an 8 by 25 viridis heatmap with a min and max legend (synthetic data)](images/conv-weight.png)
 
@@ -19,7 +19,7 @@ A heatmap of tensor values in [Netron](https://github.com/lutzroeder/netron) **v
 /plugin install modjolt --marketplace modjolt/modjolt
 ```
 
-**2.** On Linux, paste. It has not been checked there yet. On a Mac, this does not produce a running app.
+**2.** Paste:
 
 ```text
 Give me lutzroeder/netron with this exact mod: https://github.com/modjolt/netron-tensor-heatmap/tree/d8085f4bded30b18dea93c634ae960d5685998de/tensor-heatmap and nothing else. Use ModJolt from its Claude Code plugin; if ModJolt is not installed, stop and ask me to run /plugin install modjolt --marketplace modjolt/modjolt first. Use a fresh copy of the netron version the mod names. Show me what the mod changes and stop for my own approval before any third-party code runs. Then open the working app.
@@ -39,7 +39,7 @@ When you open a weight's values in Tensor Properties (or expand an input in Node
 
 | | Application runtime | Check record |
 |---|---|---|
-| macOS | Not supported. | Not recorded. Not run in the Mac Linux VM either. |
+| macOS | Native. Installed, built and the feature tried on a Mac, 2026-12-15, with ModJolt 0.4.0-rc.6. | Its checks need a browser and do not run on a Mac when you add the mod. They passed on the maintainers' Mac when the mod was saved, 2026-12-12. Code: Netron v9.4.0, mod tree `d8085f4bded30b18dea93c634ae960d5685998de`. Evidence: `tensor-heatmap/images/conv-weight.png` in that tree. Checks: `heatmap-shown` and `stock-unchanged`. |
 | Linux | The app can run on Linux. | Not recorded. In a Debian 13 VM an earlier release's isolated install (npm ci) failed without an error message. |
 
 Checked with Node.js 22. Builds the app before its checks.
