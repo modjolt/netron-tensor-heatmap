@@ -5,9 +5,31 @@
 
 **Official ModJolt mod.** Not endorsed by the Netron project.
 
-![Netron with a small generated model: the Tensor Properties sidebar shows a convolution weight's values and, under them, an 8 by 25 viridis heatmap with a min and max legend (synthetic data)](images/conv-weight.png)
+![Netron with SqueezeNet from the ONNX model zoo: the first convolution's 64 x 3 x 3 x 3 weights shown as a 64 by 27 viridis heatmap at the end of the values, with the legend -0.85 to 0.74](images/squeezenet.png)
 
-A heatmap of tensor values in [Netron](https://github.com/lutzroeder/netron) **v9.4.0**: open a weight's values in the sidebar and see the whole matrix as a colour plot, so dead, saturated or odd weights stand out at a glance.
+Open a weight's values in [Netron](https://github.com/lutzroeder/netron)'s sidebar and see the whole tensor as a colour plot, so dead, saturated or odd weights stand out at a glance. For Netron **v9.4.0**.
+
+[Asked for in 2017](https://github.com/lutzroeder/netron/issues/65), and still open.
+
+**Try it on your own model**, without installing anything, if you have [uv](https://docs.astral.sh/uv/):
+
+```bash
+uvx --from https://github.com/modjolt/netron-tensor-heatmap/releases/download/v1/netron-9.4.0+modjolt.1-py3-none-any.whl netron model.onnx
+```
+
+Click a weight in the graph (the `W` of a `Conv`, say), then the button next to its value. The heatmap is at the end of the values, above Metrics.
+
+**Install it** with uv, pipx or pip:
+
+```bash
+uv tool install --force https://github.com/modjolt/netron-tensor-heatmap/releases/download/v1/netron-9.4.0+modjolt.1-py3-none-any.whl
+```
+
+```bash
+pip install https://github.com/modjolt/netron-tensor-heatmap/releases/download/v1/netron-9.4.0+modjolt.1-py3-none-any.whl
+```
+
+Everything else is the Netron you know: every format it opens, the browser it starts.
 
 **Asked for in** [netron #65](https://github.com/lutzroeder/netron/issues/65) ([our answer](https://github.com/lutzroeder/netron/issues/65#issuecomment-7657682534)).
 
@@ -31,7 +53,9 @@ Nothing from the mod runs until you approve it in your own terminal. The link is
 
 ## What it does and does not do
 
-When you open a weight's values in Tensor Properties (or expand an input in Node Properties), a heatmap appears under the values text: 1D as a strip, 2D as rows × columns, higher ranks as dim 0 × the other dimensions flattened, with a label saying which. Viridis colour scale with a min/max legend; above 256 × 256 cells it shows block means and says so; very large tensors get a one-line note instead. Values are still read only when you open them, the data model and Content-Security-Policy are untouched, and the graph and sidebars are byte-identical to stock (checked). Checked in headless Chrome against the web build with a generated 4 × 4 Gemm fixture: exact grid, the min and max cells in the scale's end colours, and the right legend. Quantized tensors are drawn from stored values; web build only, not the desktop app. Netron releases very often, so this pin will be updated often. It answers [netron#65](https://github.com/lutzroeder/netron/issues/65); there is no open PR for it.
+When you open a weight's values in Tensor Properties (or expand an input in Node Properties), a heatmap appears under the values text: 1D as a strip, 2D as rows × columns, higher ranks as dim 0 × the other dimensions flattened, with a label saying which. Viridis colour scale with a min/max legend; above 256 × 256 cells it shows block means and says so; very large tensors get a one-line note instead. Values are still read only when you open them, the data model and Content-Security-Policy are untouched, and the graph and sidebars are byte-identical to stock (checked). Checked in headless Chrome against the web build with a generated 4 × 4 Gemm fixture: exact grid, the min and max cells in the scale's end colours, and the right legend. Quantized tensors are drawn from stored values; web build only, not the desktop app.
+
+**Where the download comes from.** [A public workflow](https://github.com/modjolt/netron-tensor-heatmap/blob/main/.github/workflows/release.yml) builds it from Netron's source and [the patch here](tensor-heatmap/patch.diff), installs it on Linux, Windows and an Intel Mac with Python 3.10 and 3.14, runs the checks above in Chrome on Linux against stock Netron recorded on the same machine, and only then makes the release. `gh attestation verify <file> --repo modjolt/netron-tensor-heatmap` shows where a file was built. I also tried it on an Apple silicon Mac with SqueezeNet from the ONNX model zoo. Netron releases very often, so this pin will be updated often. It answers [netron#65](https://github.com/lutzroeder/netron/issues/65); there is no open PR for it.
 
 **Create.** Ask Claude to extend this mod and keep these checks. That stays on your machine until you share it.
 
