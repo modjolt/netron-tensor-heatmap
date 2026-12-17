@@ -11,6 +11,8 @@
 
 A heatmap of tensor values in [Netron](https://github.com/lutzroeder/netron) **v9.4.0**: open a weight's values in the sidebar and see the whole matrix as a colour plot, so dead, saturated or odd weights stand out at a glance.
 
+**Asked for in** [netron #65](https://github.com/lutzroeder/netron/issues/65) ([our answer](https://github.com/lutzroeder/netron/issues/65#issuecomment-7657682534)).
+
 ## Install
 
 **1.** Once, in Claude Code:
