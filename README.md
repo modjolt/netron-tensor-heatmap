@@ -5,8 +5,6 @@
 
 **Official ModJolt mod.** Not endorsed by the Netron project.
 
-**Runs on macOS.** Its checks need a browser, so they do not run on a Mac: ModJolt adds the mod and marks it NOT CHECKED ON THIS MAC. Not tried on Linux yet.
-
 ![Netron with a small generated model: the Tensor Properties sidebar shows a convolution weight's values and, under them, an 8 by 25 viridis heatmap with a min and max legend (synthetic data)](images/conv-weight.png)
 
 A heatmap of tensor values in [Netron](https://github.com/lutzroeder/netron) **v9.4.0**: open a weight's values in the sidebar and see the whole matrix as a colour plot, so dead, saturated or odd weights stand out at a glance.
@@ -14,6 +12,8 @@ A heatmap of tensor values in [Netron](https://github.com/lutzroeder/netron) **v
 **Asked for in** [netron #65](https://github.com/lutzroeder/netron/issues/65) ([our answer](https://github.com/lutzroeder/netron/issues/65#issuecomment-7657682534)).
 
 ## Install
+
+**Runs on macOS.** Its checks need a browser, so they do not run on a Mac: ModJolt adds the mod and marks it NOT CHECKED ON THIS MAC. Not tried on Linux yet.
 
 **1.** Once, in Claude Code:
 
