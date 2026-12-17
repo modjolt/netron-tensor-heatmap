@@ -64,6 +64,14 @@ jobs:
           mkdir -p "$MODJOLT_BUILD"
           ln -s "$(python -c 'import netron, os; print(os.path.dirname(netron.__file__))')" "$MODJOLT_BUILD/web"
           node tensor-heatmap/checks/heatmap.mjs shown
+          # The guard compares with stock Netron 9.4.0. Fonts differ between machines, so stock is recorded here first.
+          python -m venv "$RUNNER_TEMP/stock"
+          "$RUNNER_TEMP/stock/bin/pip" install --quiet --no-deps --require-hashes -r /dev/stdin <<< 'netron==9.4.0 --hash=sha256:4c2ac482c496bbe7ebdc4a1aedb57eb1c14179b821166f4a4329e4e27208c54f'
+          rm "$MODJOLT_BUILD/web"
+          ln -s "$("$RUNNER_TEMP/stock/bin/python" -c 'import netron, os; print(os.path.dirname(netron.__file__))')" "$MODJOLT_BUILD/web"
+          node tensor-heatmap/checks/heatmap.mjs record
+          rm "$MODJOLT_BUILD/web"
+          ln -s "$(python -c 'import netron, os; print(os.path.dirname(netron.__file__))')" "$MODJOLT_BUILD/web"
           node tensor-heatmap/checks/heatmap.mjs unchanged
   release:
     if: github.ref_type == 'tag'
