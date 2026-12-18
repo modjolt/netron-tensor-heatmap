@@ -3,7 +3,7 @@
 <!-- modjolt:generated start -->
 <img src="images/modjolt-mark.png" alt="ModJolt" width="160">
 
-**Official ModJolt mod.** Not endorsed by the Netron project.
+**Official [ModJolt](https://github.com/modjolt/modjolt) mod.** ModJolt: you describe the feature you want in an app, Claude Code builds it, and ModJolt keeps it working when the app updates. Not endorsed by the Netron project.
 
 ![Netron with SqueezeNet from the ONNX model zoo: the first convolution's 64 x 3 x 3 x 3 weights shown as a 64 by 27 viridis heatmap at the end of the values, with the legend -0.85 to 0.74](images/squeezenet.png)
 
